@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Medanta Hospital Indore — Multi-Super Speciality Care</title>
+<meta name="description" content="Central India's premier multi-super speciality tertiary care hospital. Book appointments, consult online, 24/7 emergency care." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Montserrat','Inter','sans-serif'],
+        sans: ['Poppins','Inter','sans-serif'],
+      },
+      colors: {
+        primary: { DEFAULT: '#0056D2', foreground: '#ffffff' },
+        medical: { DEFAULT: '#00B894', foreground: '#ffffff' },
+        navy:    { DEFAULT: '#1A2B49', foreground: '#ffffff' },
+        emergency:{ DEFAULT: '#E53935', foreground: '#ffffff' },
+        muted:   { DEFAULT: '#F5F7FA', foreground: '#6B7280' },
+        border:  '#E5E7EB',
+      },
+      boxShadow: {
+        elegant: '0 10px 40px -10px rgba(0,86,210,0.35)',
+        card:    '0 4px 24px -8px rgba(26,43,73,0.18)',
+      },
+      backgroundImage: {
+        'gradient-hero':    'linear-gradient(135deg,#0056D2 0%,#1E40AF 50%,#1A2B49 100%)',
+        'gradient-medical': 'linear-gradient(135deg,#0056D2,#00B894)',
+      },
+      keyframes: {
+        ping: { '75%,100%': { transform: 'scale(2)', opacity: '0' } },
+        'fade-up': { '0%': { opacity:0, transform:'translateY(16px)' }, '100%':{ opacity:1, transform:'translateY(0)' } },
+      },
+      animation: {
+        'fade-up': 'fade-up .6s ease-out both',
+      },
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; color:#1A2B49; }
+  h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; letter-spacing:-0.02em; }
+  .input { width:100%; border:1px solid #E5E7EB; background:#fff; border-radius:.5rem; padding:.625rem .875rem; font-size:.875rem; outline:none; }
+  .input:focus { border-color:#0056D2; box-shadow:0 0 0 3px rgba(0,86,210,.15); }
+</style>
+</head>
+<body class="bg-white">
+
+<!-- ICONS (lucide) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 w-full border-b border-border/60 bg-white/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <a href="#home" class="flex items-center gap-2">
+      <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-medical">
+        <i data-lucide="activity" class="h-5 w-5 text-white"></i>
+      </div>
+      <div class="leading-tight">
+        <div class="font-display text-base font-bold text-navy">Medanta</div>
+        <div class="text-[10px] uppercase tracking-widest text-muted-foreground">Indore</div>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <a href="#home" class="hover:text-primary">Home</a>
+      <a href="#about" class="hover:text-primary">About</a>
+      <a href="#specialities" class="hover:text-primary">Specialities</a>
+      <a href="#doctors" class="hover:text-primary">Doctors</a>
+      <a href="#packages" class="hover:text-primary">Packages</a>
+      <a href="#contact" class="hover:text-primary">Contact</a>
+    </nav>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="tel:+911800000000" class="flex items-center gap-2 text-sm font-medium text-emergency">
+        <i data-lucide="phone" class="h-4 w-4"></i> Emergency
+      </a>
+      <a href="#appointment" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-elegant hover:opacity-90">Book Appointment</a>
+    </div>
+    <button id="menuBtn" class="md:hidden p-2"><i data-lucide="menu" class="h-5 w-5"></i></button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-border bg-white">
+    <nav class="flex flex-col p-4 text-sm font-medium">
+      <a href="#home" class="py-2.5">Home</a>
+      <a href="#about" class="py-2.5">About</a>
+      <a href="#specialities" class="py-2.5">Specialities</a>
+      <a href="#doctors" class="py-2.5">Doctors</a>
+      <a href="#packages" class="py-2.5">Packages</a>
+      <a href="#contact" class="py-2.5">Contact</a>
+      <a href="#appointment" class="mt-2 rounded-lg bg-primary py-2.5 text-center text-white">Book Appointment</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-hero"></div>
+  <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1920&q=80" alt="" class="absolute inset-0 h-full w-full object-cover opacity-25" />
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
+    <div class="text-white animate-fade-up">
+      <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium backdrop-blur">
+        <span class="h-1.5 w-1.5 rounded-full bg-medical"></span> NABH Accredited · Part of Medanta Network
+      </div>
+      <h1 class="mt-6 font-display text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
+        Healing with <span class="text-medical">excellence</span>, caring with compassion.
+      </h1>
+      <p class="mt-5 max-w-xl text-base text-white/85 sm:text-lg">
+        Central India's premier multi-super speciality tertiary care hospital. Founded by Dr. Naresh Trehan, delivering globally standardized healthcare to Madhya Pradesh and beyond.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#appointment" class="inline-flex items-center gap-2 rounded-lg bg-medical px-6 py-3.5 text-sm font-semibold text-white shadow-elegant hover:opacity-90">
+          <i data-lucide="calendar" class="h-4 w-4"></i> Book Appointment
+        </a>
+        <a href="tel:+911800000000" class="inline-flex items-center gap-2 rounded-lg bg-white/10 px-6 py-3.5 text-sm font-semibold backdrop-blur hover:bg-white/20">
+          <i data-lucide="phone" class="h-4 w-4"></i> Emergency Help
+        </a>
+        <a href="#telemed" class="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3.5 text-sm font-semibold hover:bg-white/10">
+          <i data-lucide="video" class="h-4 w-4"></i> Teleconsult
+        </a>
+      </div>
+      <div class="mt-10 grid max-w-md grid-cols-3 gap-6">
+        <div><div class="font-display text-2xl font-bold text-medical">500+</div><div class="text-xs uppercase tracking-wider text-white/70">Doctors</div></div>
+        <div><div class="font-display text-2xl font-bold text-medical">1M+</div><div class="text-xs uppercase tracking-wider text-white/70">Patients</div></div>
+        <div><div class="font-display text-2xl font-bold text-medical">24/7</div><div class="text-xs uppercase tracking-wider text-white/70">Care</div></div>
+      </div>
+    </div>
+
+    <div class="lg:justify-self-end animate-fade-up">
+      <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-elegant sm:p-7">
+        <h3 class="font-display text-lg font-bold text-navy">Quick Appointment</h3>
+        <p class="mt-1 text-sm text-muted-foreground">Get a callback within 15 minutes.</p>
+        <form class="mt-5 space-y-3" onsubmit="event.preventDefault();alert('Callback requested!')">
+          <input class="input" placeholder="Full name" required />
+          <input class="input" type="tel" placeholder="Mobile number" required />
+          <select class="input">
+            <option>Select Department</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option>
+          </select>
+          <input class="input" type="date" />
+          <button class="w-full rounded-lg bg-primary py-3 text-sm font-semibold text-white hover:opacity-90">Request Callback</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="border-y border-border bg-muted/40">
+  <div class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-12 sm:grid-cols-3 sm:px-6 lg:grid-cols-6">
+    <!-- stat -->
+    <script>
+      const stats=[
+        ['stethoscope','500+','Expert Doctors'],
+        ['hospital','30+','Departments'],
+        ['users','1M+','Patients Served'],
+        ['ambulance','24/7','Emergency'],
+        ['award','95%','Satisfaction'],
+        ['shield','1000+','Beds Network']];
+      document.write(stats.map(s=>`
+        <div class="text-center">
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <i data-lucide="${s[0]}" class="h-6 w-6"></i>
+          </div>
+          <div class="mt-3 font-display text-2xl font-bold text-navy">${s[1]}</div>
+          <div class="text-xs text-muted-foreground">${s[2]}</div>
+        </div>`).join(''));
+    </script>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+  <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+    <div>
+      <span class="text-sm font-semibold uppercase tracking-widest text-medical">About Us</span>
+      <h2 class="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl">Trusted healthcare, rooted in excellence.</h2>
+      <p class="mt-4 text-muted-foreground">Medanta Hospital Indore is committed to delivering comprehensive healthcare services with excellence, compassion, and innovation — combining the strength of the Medanta network with deep regional expertise.</p>
+      <ul id="highlights" class="mt-6 grid gap-3 sm:grid-cols-2"></ul>
+      <script>
+        document.getElementById('highlights').innerHTML=[
+          'Multi-Speciality Care','Advanced Diagnostics','Critical Care Excellence','24×7 Emergency',
+          'Experienced Doctors','Modern Surgical Facilities','Digital Health Records','Patient-Centered Treatment'
+        ].map(h=>`<li class="flex items-start gap-2 text-sm"><i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-medical"></i><span>${h}</span></li>`).join('');
+      </script>
+    </div>
+    <div class="relative">
+      <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80" alt="Hospital" class="aspect-[4/3] w-full rounded-2xl object-cover shadow-card" />
+      <div class="absolute -bottom-6 -left-6 hidden rounded-2xl bg-white p-5 shadow-elegant sm:block">
+        <div class="flex items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-medical">
+            <i data-lucide="award" class="h-6 w-6 text-white"></i>
+          </div>
+          <div>
+            <div class="font-display text-lg font-bold text-navy">NABH</div>
+            <div class="text-xs text-muted-foreground">Accredited Hospital</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALITIES -->
+<section id="specialities" class="bg-muted/40 py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold uppercase tracking-widest text-medical">Specialities</span>
+      <h2 class="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl">Comprehensive medical expertise</h2>
+      <p class="mt-3 text-muted-foreground">Multi-super speciality care across the full spectrum of medicine.</p>
+    </div>
+    <div id="specGrid" class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+    <script>
+      const specs=[
+        ['heart-pulse','Cardiology','Heart disease diagnosis & treatment'],
+        ['brain','Neurology','Brain and nervous system care'],
+        ['bone','Orthopedics','Bone, joint & spine treatment'],
+        ['activity','Pulmonology','Respiratory and lung care'],
+        ['stethoscope','General Medicine','Comprehensive healthcare'],
+        ['baby','Pediatrics','Child healthcare services'],
+        ['ribbon','Oncology','Cancer screening & treatment'],
+        ['eye','Ophthalmology','Eye care and surgeries']];
+      document.getElementById('specGrid').innerHTML=specs.map(s=>`
+        <div class="group rounded-2xl border border-border bg-white p-6 transition hover:-translate-y-1 hover:shadow-elegant hover:border-primary/30">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-gradient-medical group-hover:text-white">
+            <i data-lucide="${s[0]}" class="h-6 w-6"></i>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-semibold text-navy">${s[1]}</h3>
+          <p class="mt-1 text-sm text-muted-foreground">${s[2]}</p>
+        </div>`).join('');
+    </script>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="departments" class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+  <div>
+    <span class="text-sm font-semibold uppercase tracking-widest text-medical">Departments</span>
+    <h2 class="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl">30+ specialized departments</h2>
+  </div>
+  <div id="deptGrid" class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"></div>
+  <script>
+    const depts=[['ambulance','Emergency'],['hospital','ICU'],['scan-line','Radiology'],['flask-conical','Pathology'],['microscope','Dialysis'],['activity','Physiotherapy'],['syringe','Dermatology'],['stethoscope','Urology'],['pill','Pharmacy'],['brain','Gastroenterology']];
+    document.getElementById('deptGrid').innerHTML=depts.map(d=>`
+      <div class="flex flex-col items-center gap-3 rounded-xl border border-border bg-white p-5 text-center transition hover:border-primary/40 hover:shadow-card">
+        <i data-lucide="${d[0]}" class="h-7 w-7 text-primary"></i>
+        <span class="text-sm font-medium text-navy">${d[1]}</span>
+      </div>`).join('');
+  </script>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors" class="bg-muted/40 py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold uppercase tracking-widest text-medical">Our Specialists</span>
+      <h2 class="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl">Meet our expert doctors</h2>
+    </div>
+    <div id="docGrid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <script>
+      const docs=[
+        ['Dr. Rajesh Sharma','Senior Cardiologist','20+ Years','4.9','₹1200','https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80'],
+        ['Dr. Priya Verma','Neurologist','15+ Years','4.8','₹1000','https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80'],
+        ['Dr. Amit Singh','Orthopedic Surgeon','18+ Years','4.9','₹1100','https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80']];
+      document.getElementById('docGrid').innerHTML=docs.map(d=>`
+        <div class="overflow-hidden rounded-2xl bg-white shadow-card transition hover:-translate-y-1 hover:shadow-elegant">
+          <img src="${d[5]}" alt="${d[0]}" class="aspect-[4/5] w-full object-cover" />
+          <div class="p-5">
+            <h3 class="font-display text-lg font-bold text-navy">${d[0]}</h3>
+            <p class="text-sm text-primary">${d[1]}</p>
+            <div class="mt-3 flex items-center justify-between text-xs text-muted-foreground">
+              <span>${d[2]}</span>
+              <span class="flex items-center gap-1"><i data-lucide="star" class="h-3.5 w-3.5 fill-yellow-500 text-yellow-500"></i> ${d[3]}</span>
+              <span class="font-semibold text-navy">${d[4]}</span>
+            </div>
+            <a href="#appointment" class="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-primary py-2.5 text-sm font-semibold text-white hover:opacity-90">Book Appointment</a>
+          </div>
+        </div>`).join('');
+    </script>
+  </div>
+</section>
+
+<!-- TELEMED + EMERGENCY -->
+<section id="telemed" class="mx-auto grid max-w-7xl gap-6 px-4 py-20 sm:px-6 lg:grid-cols-2">
+  <div class="overflow-hidden rounded-2xl bg-gradient-medical p-8 text-white sm:p-10">
+    <i data-lucide="video" class="h-10 w-10"></i>
+    <h3 class="mt-4 font-display text-2xl font-bold sm:text-3xl">Online Consultation</h3>
+    <p class="mt-2 max-w-md text-white/85">Consult experienced doctors from the comfort of your home.</p>
+    <ul class="mt-6 space-y-2 text-sm">
+      <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Video Consultation</li>
+      <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="h-4 w-4"></i> E-Prescriptions</li>
+      <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Medicine Guidance</li>
+      <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Quick Booking</li>
+    </ul>
+    <button class="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-medical">Start Teleconsult <i data-lucide="chevron-right" class="h-4 w-4"></i></button>
+  </div>
+  <div class="overflow-hidden rounded-2xl bg-navy p-8 text-white sm:p-10">
+    <div class="inline-flex items-center gap-2 rounded-full bg-emergency/20 px-3 py-1 text-xs font-semibold text-emergency">
+      <span class="relative flex h-2 w-2">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emergency opacity-75"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-emergency"></span>
+      </span> 24/7 Live
+    </div>
+    <h3 class="mt-4 font-display text-2xl font-bold sm:text-3xl">Emergency Services</h3>
+    <p class="mt-2 max-w-md text-white/75">Round-the-clock emergency and trauma care with rapid response ambulance support.</p>
+    <div class="mt-6 grid grid-cols-2 gap-3 text-sm">
+      <div class="rounded-lg bg-white/5 px-3 py-2">Ambulance</div>
+      <div class="rounded-lg bg-white/5 px-3 py-2">Cardiac Emergency</div>
+      <div class="rounded-lg bg-white/5 px-3 py-2">Stroke Management</div>
+      <div class="rounded-lg bg-white/5 px-3 py-2">Trauma Care</div>
+    </div>
+    <a href="tel:+911800000000" class="mt-7 inline-flex items-center gap-2 rounded-lg bg-emergency px-5 py-3 text-sm font-semibold text-white">
+      <i data-lucide="phone" class="h-4 w-4"></i> Call Now: +91 18000 00000
+    </a>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" class="bg-muted/40 py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold uppercase tracking-widest text-medical">Health Packages</span>
+      <h2 class="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl">Preventive health checkups</h2>
+    </div>
+    <div id="pkgGrid" class="mt-12 grid gap-6 md:grid-cols-3"></div>
+    <script>
+      const pkgs=[
+        ['Basic Health','₹999','bg-primary',['CBC','Blood Sugar','Blood Pressure','BMI']],
+        ['Heart Care','₹2,999','bg-emergency',['ECG','ECHO','Lipid Profile','Cardiac Consultation']],
+        ["Women's Wellness",'₹2,499','bg-medical',['Hormonal Tests','Blood Tests','Pap Smear','Consultation']]];
+      document.getElementById('pkgGrid').innerHTML=pkgs.map(p=>`
+        <div class="overflow-hidden rounded-2xl bg-white shadow-card">
+          <div class="${p[2]} p-6 text-white">
+            <h3 class="font-display text-xl font-bold">${p[0]}</h3>
+            <div class="mt-2 font-display text-3xl font-extrabold">${p[1]}</div>
+          </div>
+          <div class="p-6">
+            <ul class="space-y-2">${p[3].map(i=>`<li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle-2" class="h-4 w-4 text-medical"></i> ${i}</li>`).join('')}</ul>
+            <button class="mt-5 w-full rounded-lg border border-primary py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-white">Book Package</button>
+          </div>
+        </div>`).join('');
+    </script>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+  <div class="mx-auto max-w-2xl text-center">
+    <span class="text-sm font-semibold uppercase tracking-widest text-medical">Testimonials</span>
+    <h2 class="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl">What our patients say</h2>
+  </div>
+  <div id="tGrid" class="mt-12 grid gap-6 md:grid-cols-3"></div>
+  <script>
+    const ts=[
+      ['Rahul Sharma','Excellent facilities and caring doctors. The appointment process was seamless from start to finish.'],
+      ['Anita Verma','World-class treatment and professional staff. Highly recommend Medanta Indore to everyone.'],
+      ['Deepak Gupta','Emergency services saved my father\\'s life. Forever grateful to the entire trauma team.']];
+    document.getElementById('tGrid').innerHTML=ts.map(t=>`
+      <div class="rounded-2xl border border-border bg-white p-6 shadow-card">
+        <div class="flex gap-0.5 text-yellow-500">${'<i data-lucide="star" class="h-4 w-4 fill-current"></i>'.repeat(5)}</div>
+        <p class="mt-4 text-sm text-navy/80">"${t[1]}"</p>
+        <div class="mt-5 flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">${t[0][0]}</div>
+          <div class="text-sm font-semibold text-navy">— ${t[0]}</div>
+        </div>
+      </div>`).join('');
+  </script>
+</section>
+
+<!-- APPOINTMENT -->
+<section id="appointment" class="bg-navy py-20 text-white">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-sm font-semibold uppercase tracking-widest text-medical">Appointment</span>
+      <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">Book your visit</h2>
+      <p class="mt-3 text-white/75">Fill in your details and we'll confirm your appointment shortly.</p>
+    </div>
+    <form onsubmit="event.preventDefault();this.reset();alert('Appointment requested! We will call you within 15 minutes.')" class="mt-10 grid gap-4 rounded-2xl bg-white p-6 text-navy shadow-elegant sm:grid-cols-2 sm:p-8">
+      <label class="block"><span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Full Name</span><input class="input mt-1.5" required placeholder="John Doe" /></label>
+      <label class="block"><span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Mobile</span><input class="input mt-1.5" type="tel" required placeholder="+91" /></label>
+      <label class="block"><span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Email</span><input class="input mt-1.5" type="email" placeholder="you@example.com" /></label>
+      <label class="block"><span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Department</span><select class="input mt-1.5"><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option><option>Oncology</option></select></label>
+      <label class="block"><span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Doctor</span><select class="input mt-1.5"><option>Dr. Rajesh Sharma</option><option>Dr. Priya Verma</option><option>Dr. Amit Singh</option></select></label>
+      <label class="block"><span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Date</span><input class="input mt-1.5" type="date" required /></label>
+      <label class="block"><span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Time</span><input class="input mt-1.5" type="time" required /></label>
+      <label class="block"><span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Visit Type</span><select class="input mt-1.5"><option>In-Person</option><option>Teleconsultation</option></select></label>
+      <label class="block sm:col-span-2"><span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Symptoms / Notes</span><textarea rows="4" class="input mt-1.5" placeholder="Briefly describe your symptoms..."></textarea></label>
+      <button class="sm:col-span-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary py-3.5 text-sm font-semibold text-white shadow-elegant hover:opacity-90">
+        <i data-lucide="calendar" class="h-4 w-4"></i> Confirm Appointment
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+  <div class="max-w-2xl">
+    <span class="text-sm font-semibold uppercase tracking-widest text-medical">Contact</span>
+    <h2 class="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl">We're here, around the clock.</h2>
+    <p class="mt-3 text-muted-foreground">Reach our care team for appointments, inquiries, or emergencies.</p>
+  </div>
+  <div id="contactGrid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+  <script>
+    const cts=[
+      ['map-pin','Address','AB Road, Indore, MP 452010'],
+      ['phone','Phone','+91 18000 00000'],
+      ['mail','Email','info@medantaindore.com'],
+      ['clock','Hours','Open 24 Hours · Emergency Always']];
+    document.getElementById('contactGrid').innerHTML=cts.map(c=>`
+      <div class="rounded-2xl border border-border bg-white p-6 shadow-card">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-medical">
+          <i data-lucide="${c[0]}" class="h-5 w-5 text-white"></i>
+        </div>
+        <h3 class="mt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">${c[1]}</h3>
+        <p class="mt-1 text-sm font-medium text-navy">${c[2]}</p>
+      </div>`).join('');
+  </script>
+  <div class="mt-10 overflow-hidden rounded-2xl border border-border">
+    <iframe title="Map" src="https://www.openstreetmap.org/export/embed.html?bbox=75.85%2C22.70%2C75.93%2C22.76&layer=mapnik" class="h-[400px] w-full" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-navy text-white">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+    <div>
+      <div class="flex items-center gap-2">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-medical">
+          <i data-lucide="activity" class="h-5 w-5 text-white"></i>
+        </div>
+        <div class="font-display text-lg font-bold">Medanta Indore</div>
+      </div>
+      <p class="mt-4 text-sm text-white/70">Central India's premier multi-super speciality tertiary care hospital, part of the Medanta network.</p>
+    </div>
+    <div>
+      <h4 class="font-display text-sm font-semibold uppercase tracking-wider">Quick Links</h4>
+      <ul class="mt-4 space-y-2 text-sm text-white/75">
+        <li><a href="#home" class="hover:text-medical">Home</a></li>
+        <li><a href="#doctors" class="hover:text-medical">Doctors</a></li>
+        <li><a href="#departments" class="hover:text-medical">Departments</a></li>
+        <li><a href="#appointment" class="hover:text-medical">Appointment</a></li>
+        <li><a href="#contact" class="hover:text-medical">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-display text-sm font-semibold uppercase tracking-wider">Contact</h4>
+      <ul class="mt-4 space-y-3 text-sm text-white/75">
+        <li class="flex items-start gap-2"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 text-medical"></i> AB Road, Indore, MP 452010</li>
+        <li class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4 text-medical"></i> +91 18000 00000</li>
+        <li class="flex items-center gap-2"><i data-lucide="mail" class="h-4 w-4 text-medical"></i> info@medantaindore.com</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-display text-sm font-semibold uppercase tracking-wider">Follow Us</h4>
+      <div class="mt-4 flex gap-3">
+        <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 hover:bg-medical hover:border-medical"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+        <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 hover:bg-medical hover:border-medical"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+        <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 hover:bg-medical hover:border-medical"><i data-lucide="linkedin" class="h-4 w-4"></i></a>
+        <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 hover:bg-medical hover:border-medical"><i data-lucide="youtube" class="h-4 w-4"></i></a>
+      </div>
+      <p class="mt-6 text-xs text-white/50">Open 24 Hours · Emergency Always Available</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 text-center text-xs text-white/60">© <span id="yr"></span> Medanta Hospital Indore. All rights reserved.</div>
+</footer>
+
+<!-- Emergency FAB -->
+<a href="tel:+911800000000" class="fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-emergency px-5 py-3.5 text-sm font-semibold text-white shadow-elegant hover:scale-105 transition">
+  <span class="relative flex h-2.5 w-2.5">
+    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"></span>
+    <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-white"></span>
+  </span>
+  <i data-lucide="phone" class="h-4 w-4"></i>
+  <span class="hidden sm:inline">Emergency 24/7</span>
+</a>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  document.getElementById('menuBtn').addEventListener('click',()=>{
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+  lucide.createIcons();
+</script>
+</body>
+</html>
